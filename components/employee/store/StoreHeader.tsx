@@ -23,7 +23,7 @@ export function StoreHeader({ query, onQuery, balance, variant = 'overlay', onEx
       <div className="mx-auto max-w-7xl px-4 md:px-6 h-16 flex items-center gap-3 md:gap-6">
         {!page && (
           <div className="flex items-center gap-2 shrink-0">
-            <img src="/ebs-black.svg" alt="EBS" className="h-6 w-auto" />
+            <img src="/ebs-znak.svg" alt="EBS" className="h-6 w-6 shrink-0" />
             <span className="hidden sm:inline font-bold text-slate-900 tracking-tight">{STORE_TITLE}</span>
           </div>
         )}

@@ -833,10 +833,34 @@ Available in `components/ui/` and `components/bits/`:
 
 `@/` maps to the repository root (configured in `tsconfig.json`).
 
+### Znak EBS — siatka 9 kwadratów (03.12.2026)
+
+Logotyp EBS to **sygnet 3×3** zbudowany na tej samej siatce co znak Strattona/KadraSyS
+(`Stratton Prime/strona-h6/img/kadrasys-sygnet.svg`): kwadrat 24, odstęp 5, viewBox 82×82.
+Różni się paletą i układem akcentów — wariant A („trzy wybrane kafelki": firma wybiera benefity
+z katalogu), wybrany przez właściciela 03.12.2026 spośród czterech propozycji.
+
+- `public/ebs-znak.svg` — na jasne tło (`#0C1210` / `#D8E3DD` / `#10B981`)
+- `public/ebs-znak-dark.svg` — na ciemne tło (`#FFFFFF` / `#27332E` / `#4ADE80`)
+- `app/icon.svg` — favicon (Next.js App Router generuje z niego ikonę; wcześniej aplikacja **nie miała** favicony)
+- **Znak jest kwadratowy — podawaj JAWNĄ szerokość i wysokość** (`h-8 w-8`, `style={{height:40,width:40}}`).
+  Samo `width:auto` + `objectFit` daje w kontenerze flex szerokość 0 i znak znika (zdarzyło się
+  przy wdrożeniu). Nie nakładać `filter: brightness(0) invert(1)` — od tego są dwie wersje pliku.
+- Miejsca użycia: `AuthShell`, `EmployeeDashboardClient`, `EmployerDashboardClient`,
+  `AdminDashboardClient`, `Sidebar`, `shell/TopBar`, `store/StoreHeader`.
+- `ebs-neon-no-bg.png` (PDF-y, szablony dokumentów, `WalletCard`) **nie został podmieniony** — to osobny
+  znak w nagłówkach dokumentów, do decyzji właściciela.
+- Ten sam znak jest na stronie marketingowej (repo `maxilopez1337/eliton-benefits-system`:
+  `public/ebs-znak.svg`, `ebs-znak-dark.svg`, `favicon-znak.svg`).
+
 ### Known Issues / Gotchas
 
 - Browser-only libraries (`html2pdf.js`, `ogl`/SoftAurora) must be loaded with `next/dynamic` + `{ ssr: false }`
-- `ebs-black.svg` exists in `public/`; white version achieved via CSS `filter: brightness(0) invert(1)` — do NOT rely on `ebs-white.svg`
+- **Statyczne pliki z `public/` są za bramką logowania** — `middleware.ts` ma matcher na wszystko poza
+  `_next/*`, więc do 03.12.2026 każdy `<img src="/…">` na ekranie logowania zwracał **307 → /login**
+  (logo na loginie było zepsutym obrazkiem, także na produkcji). `isPublic` przepuszcza teraz ścieżki
+  kończące się na `svg|png|jpe?g|webp|avif|gif|ico|woff2?` — **lista pozytywna**: PDF-y i `.docx`
+  z `public/` (wzory umów) zostają za bramką. Dodając nowy typ assetu, dopisz rozszerzenie.
 - `zoom` CSS property is in `.main-zoom` CSS class (not inline style) — applies desktop-only via media query
 - All UI changes must work identically on **localhost:3010** AND **Vercel** — no localStorage-gated visibility
 

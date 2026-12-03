@@ -134,9 +134,10 @@ function HRLayout() {
               className="self-stretch -ml-1 px-2 rounded-lg transition flex items-center justify-center overflow-visible hover:bg-slate-100"
             >
               <img
-                src="/ebs-black.svg"
+                src="/ebs-znak.svg"
                 alt="EBS"
-                style={{ height: 62, width: 'auto', objectFit: 'contain', display: 'block' }}
+                className="shrink-0"
+                style={{ height: 52, width: 52, display: 'block' }}
               />
             </button>
             <div className="hidden sm:block">

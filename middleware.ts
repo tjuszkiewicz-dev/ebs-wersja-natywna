@@ -16,10 +16,17 @@ import type { Database } from './types/database';
 // ma jeszcze sesji, a token przychodzi we fragmencie URL (niewidocznym dla serwera).
 const PUBLIC_PATHS = ['/login', '/reset-password', '/auth/confirm', '/api/auth', '/api'];
 
+// Grafika i fonty z public/ muszą być dostępne bez sesji — inaczej ekran logowania
+// (który z definicji ogląda ktoś niezalogowany) dostaje 307 zamiast logo i każdy
+// <img> jest zepsuty. Lista jest pozytywna: PDF-y i dokumenty z public/ zostają
+// za bramką, bo to wzory umów, nie elementy interfejsu.
+const STATIC_ASSET = /\.(svg|png|jpe?g|webp|avif|gif|ico|woff2?)$/i;
+
 function isPublic(pathname: string): boolean {
   return PUBLIC_PATHS.some(p => pathname.startsWith(p))
     || pathname.startsWith('/_next')
-    || pathname.startsWith('/favicon');
+    || pathname.startsWith('/favicon')
+    || STATIC_ASSET.test(pathname);
 }
 
 export async function middleware(request: NextRequest) {

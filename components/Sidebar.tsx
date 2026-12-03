@@ -213,7 +213,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Brand */}
         <div className={`flex items-center gap-3 border-b border-white/8 ${isDesktopOpen ? 'px-5 h-16' : 'justify-center h-16 px-0'}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/ebs-black.svg" alt="" className="h-8 w-auto flex-shrink-0" style={{ filter: 'brightness(0) invert(1)' }} />
+          <img src="/ebs-znak-dark.svg" alt="" className="h-8 w-8 flex-shrink-0" />
           {isDesktopOpen && (
             <div className="min-w-0">
               <p className="text-[15px] font-bold leading-tight text-white truncate">Eliton Benefits</p>

@@ -175,7 +175,7 @@ function EmployeeLayout() {
               aria-label={STORE_IS_HOME ? 'Sklep benefitów' : 'Zwiń lub rozwiń menu boczne'}
               className={`${STORE_IS_HOME ? 'flex' : 'hidden md:flex'} self-stretch -ml-1 px-2 rounded-lg transition items-center justify-center overflow-visible hover:bg-white/10`}
             >
-              <img src="/ebs-black.svg" alt="EBS" className="h-9 md:h-[62px]" style={{ width: 'auto', objectFit: 'contain', display: 'block', filter: 'brightness(0) invert(1)' }}
+              <img src="/ebs-znak-dark.svg" alt="EBS" className="h-9 w-9 shrink-0 md:h-[52px] md:w-[52px]" style={{ display: 'block' }}
               />
             </button>
             <div className="hidden sm:block">

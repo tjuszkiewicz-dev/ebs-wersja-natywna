@@ -19,10 +19,9 @@ export function TopBar() {
       <Link href="/launcher" className="flex items-center gap-3 select-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/ebs-black.svg"
+          src="/ebs-znak-dark.svg"
           alt=""
-          className="h-8 w-auto"
-          style={{ filter: 'brightness(0) invert(1)' }}
+          className="h-8 w-8 shrink-0"
         />
         <span className="hidden font-sans text-base font-bold tracking-tight text-white sm:block">
           Eliton Benefits

@@ -67,11 +67,11 @@ export default function AuthShell({ children, aside, headerAction }: AuthShellPr
             className="flex items-center gap-2 rounded-full transition-opacity duration-300 ease-ebs hover:opacity-80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
           >
             <img
-              src="/ebs-black.svg"
+              src="/ebs-znak-dark.svg"
               alt="EBS"
               width={72}
               height={72}
-              className="h-14 w-14 object-contain brightness-0 invert lg:h-[72px] lg:w-[72px]"
+              className="h-11 w-11 object-contain lg:h-[56px] lg:w-[56px]"
             />
             <span className="hidden text-[17px] font-bold tracking-[-0.02em] sm:inline">Eliton Benefits System</span>
           </a>
