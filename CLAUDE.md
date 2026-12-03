@@ -848,8 +848,13 @@ z katalogu), wybrany przez właściciela 03.12.2026 spośród czterech propozycj
   przy wdrożeniu). Nie nakładać `filter: brightness(0) invert(1)` — od tego są dwie wersje pliku.
 - Miejsca użycia: `AuthShell`, `EmployeeDashboardClient`, `EmployerDashboardClient`,
   `AdminDashboardClient`, `Sidebar`, `shell/TopBar`, `store/StoreHeader`.
-- `ebs-neon-no-bg.png` (PDF-y, szablony dokumentów, `WalletCard`) **nie został podmieniony** — to osobny
-  znak w nagłówkach dokumentów, do decyzji właściciela.
+- **Dokumenty i karta salda też mają nowy znak (03.12.2026, decyzja właściciela).** `public/ebs-neon-no-bg.png`
+  (500×500, przezroczyste tło) ma teraz w środku wariant A — **nazwa pliku została stara celowo**: ciąg
+  `src="/ebs-neon-no-bg.png"` siedzi w treści ~35 szablonów HTML w tabeli `hr_doc_templates` (podmieniany na
+  data URI w `hr/doc-generate`), a zmiana nazwy wymagałaby migracji danych. Wymiary są identyczne jak u starego
+  znaku, więc layout dokumentów i okładki oferty (`lib/crm/offer/offerTemplate` — logo na białym polu, `height:96px`)
+  nie zmienia się o piksel. Plik odtwarza się z `public/ebs-znak.svg` (render 500×500 na przezroczystym tle).
+  `WalletCard` (stary Pulpit, tryb `'wallet'`) używa teraz wprost `/ebs-znak-dark.svg` z zieloną poświatą.
 - Ten sam znak jest na stronie marketingowej (repo `maxilopez1337/eliton-benefits-system`:
   `public/ebs-znak.svg`, `ebs-znak-dark.svg`, `favicon-znak.svg`).
 
